@@ -1,0 +1,8 @@
+# Example simulation config
+model: outputs/jscc/jscc_epoch50.pth
+image: examples/scene.jpg
+channel: awgn
+snr: 10.0
+drop-prob: 0.0
+out-dir: outputs/sim
+log-dir: outputs/tb/sim_run1
