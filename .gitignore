@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+
+# Environments
+.venv/
+.env
+
+# Outputs and models
+outputs/
+checkpoints/
+*.pth
+
+# IDEs
+.vscode/
+.idea/
+
+# Data
+*.h5
+*.npz
+
+# Misc
+.DS_Store

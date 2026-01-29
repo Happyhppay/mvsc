@@ -1,0 +1,24 @@
+# Core
+torch>=1.10.0
+torchvision>=0.11.0
+numpy
+opencv-python
+matplotlib
+tqdm
+scikit-learn
+pandas
+pyyaml
+Pillow
+albumentations
+tensorboard
+
+# Optional / Simulation (may require manual install)
+# carla==0.9.13  # CARLA often requires manual installation for your OS
+# traci            # SUMO TraCI Python client
+
+# Dev
+flake8
+black
+
+# COCO tools
+pycocotools

@@ -1,0 +1,17 @@
+# Example detection config
+# Values here will be used as defaults when passed with --config
+data_root: /path/to/kitti
+epochs: 20
+batch_size: 4
+lr: 1e-4
+weight_decay: 1e-4
+num_classes: 2
+out-dir: outputs/detection
+device: cuda
+num_workers: 4
+seed: 42
+pretrained: true
+lr-scheduler: step
+step-size: 5
+gamma: 0.1
+log-dir: outputs/tb/detection_run1

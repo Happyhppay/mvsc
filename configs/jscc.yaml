@@ -1,0 +1,18 @@
+# Example JSCC config
+data_root: /path/to/images
+epochs: 50
+batch_size: 16
+lr: 1e-3
+weight_decay: 0.0
+out-dir: outputs/jscc
+snr: 10.0
+snr-min: 0.0
+snr-max: 20.0
+latent-dim: 128
+image-size: 128
+device: cuda
+num_workers: 4
+seed: 42
+save-freq: 1
+lr-scheduler: none
+log-dir: outputs/tb/jscc_run1
