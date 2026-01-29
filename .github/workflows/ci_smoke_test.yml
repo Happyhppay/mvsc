@@ -1,0 +1,48 @@
+name: CI - Smoke Test
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  smoke-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Miniconda
+        uses: conda-incubator/setup-miniconda@v2
+        with:
+          auto-update-conda: true
+          python-version: '3.9'
+          activate-environment: mvsc
+
+      - name: Install PyTorch and dependencies via conda
+        run: |
+          conda install -n mvsc -c pytorch -c conda-forge pytorch torchvision cpuonly pycocotools -y
+
+      - name: Install pip requirements
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run smoke test (2 epochs)
+        env:
+          PYTHONPATH: ${{ github.workspace }}
+        run: |
+          python -m detection.run_smoke_test --work-dir outputs/ci_smoke --epochs 2
+
+      - name: Upload smoke outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-outputs
+          path: outputs/ci_smoke
+
+      - name: Upload TensorBoard logs (if any)
+        uses: actions/upload-artifact@v4
+        with:
+          name: tensorboard-logs
+          path: outputs/tb
